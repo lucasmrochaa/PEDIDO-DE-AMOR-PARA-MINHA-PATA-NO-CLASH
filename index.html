@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pedido Especial 💖</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #ff4b6e;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #sim {
+      background-color: #ff4b6e;
+      color: white;
+    }
+
+    #sim:hover {
+      transform: scale(1.1);
+    }
+
+    #nao {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .mensagem {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .destaque {
+      color: #ff4b6e;
+      font-weight: bold;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lord das trevas Monike, quer namorar cmg? 🖤🔥</h1>
+    <p>Prometo te fazer sorrir todos os dias.</p>
+    <button id="sim" onclick="aceitou()">Sim 💖</button>
+    <button id="nao" onmouseover="fugir()">Não 😅</button>
+    <div class="mensagem" id="mensagem"></div>
+  </div>
+
+  <script>
+    const mensagens = [
+      "Você fez a melhor escolha da sua vida 💕",
+      "Nosso capítulo mais lindo começa agora ✨",
+      "Prepare-se para muitos momentos incríveis 😍",
+      "Prometo carinho, respeito e muito amor ❤️",
+      "AGORA SOMOS UM DO OUTRO"
+    ];
+
+    function aceitou() {
+      const msg = mensagens[Math.floor(Math.random() * mensagens.length)];
+      const mensagemDiv = document.getElementById('mensagem');
+
+      if (msg.includes("AGORA SOMOS UM DO OUTRO")) {
+        mensagemDiv.innerHTML = `<span class="destaque">${msg}</span>`;
+      } else {
+        mensagemDiv.innerHTML = msg;
+      }
+    }
+
+    function fugir() {
+      const botaoNao = document.getElementById('nao');
+      const largura = window.innerWidth - 100;
+      const altura = window.innerHeight - 50;
+
+      const x = Math.random() * largura;
+      const y = Math.random() * altura;
+
+      botaoNao.style.left = x + 'px';
+      botaoNao.style.top = y + 'px';
+    }
+  </script>
+</body>
+</html>
